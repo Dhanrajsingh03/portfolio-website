@@ -30,7 +30,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
           >
             <X size={24} />
           </button>
-          
+
           <h3 className="text-3xl font-bold text-center mb-4">
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
               Get In Touch
@@ -39,31 +39,31 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
           <p className="text-slate-400 text-center mb-8 text-sm">
             The source code for this project is private. Please feel free to reach out for access or collaboration!
           </p>
-          
+
           <div className="space-y-4">
             {/* Email Link */}
-            <a href="mailto:dhanrajsingh.ds24@gmail.com" className="group flex items-center p-3 bg-slate-800/50 rounded-lg border border-slate-700 hover:border-blue-500/50 hover:bg-slate-800 transition-all duration-300">
+            <a href="mailto:dhanrajku7856@gmail.com" className="group flex items-center p-3 bg-slate-800/50 rounded-lg border border-slate-700 hover:border-blue-500/50 hover:bg-slate-800 transition-all duration-300">
               <div className="flex-shrink-0 w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center mr-4 group-hover:bg-blue-500/20 transition-colors duration-300">
                 <Mail className="w-5 h-5 text-blue-400" />
               </div>
-              <span className="text-slate-200 text-sm sm:text-base break-all">dhanrajsingh.ds24@gmail.com</span>
+              <span className="text-slate-200 text-sm sm:text-base break-all">dhanrajku7856@gmail.com</span>
             </a>
 
             {/* LinkedIn Link */}
-            <a href="https://www.linkedin.com/in/dhanrajsingh-ds/" target="_blank" rel="noopener noreferrer" className="group flex items-center p-3 bg-slate-800/50 rounded-lg border border-slate-700 hover:border-blue-500/50 hover:bg-slate-800 transition-all duration-300">
+            <a href="https://www.linkedin.com/in/dhanraj-kumar-490a6136a" target="_blank" rel="noopener noreferrer" className="group flex items-center p-3 bg-slate-800/50 rounded-lg border border-slate-700 hover:border-blue-500/50 hover:bg-slate-800 transition-all duration-300">
               <div className="flex-shrink-0 w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center mr-4 group-hover:bg-blue-500/20 transition-colors duration-300">
                 <Linkedin className="w-5 h-5 text-blue-400" />
               </div>
-              <span className="text-slate-200 text-sm sm:text-base">linkedin.com/in/dhanrajsingh-ds</span>
+              <span className="text-slate-200 text-sm sm:text-base">linkedin</span>
             </a>
 
             {/* GitHub Link */}
-            <a href="https://github.com/Dhanrajsingh03" target="_blank" rel="noopener noreferrer" className="group flex items-center p-3 bg-slate-800/50 rounded-lg border border-slate-700 hover:border-blue-500/50 hover:bg-slate-800 transition-all duration-300">
+            {/* <a href="https://github.com/Dhanrajsingh03" target="_blank" rel="noopener noreferrer" className="group flex items-center p-3 bg-slate-800/50 rounded-lg border border-slate-700 hover:border-blue-500/50 hover:bg-slate-800 transition-all duration-300">
               <div className="flex-shrink-0 w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center mr-4 group-hover:bg-blue-500/20 transition-colors duration-300">
                 <Github className="w-5 h-5 text-blue-400" />
               </div>
               <span className="text-slate-200 text-sm sm:text-base">github.com/Dhanrajsingh03</span>
-            </a>
+            </a> */}
           </div>
         </div>
       </div>
@@ -81,10 +81,10 @@ const Projects: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
 
   const projects = [
-     {
+    {
       title: 'Cozyo Admin Panel',
       description: 'A web-based dashboard to manage users, vendors, room listings, bookings, and payments with real-time analytics and role-based access control.',
-      image: 'dist/assets/admin.png',
+      image: 'https://i.postimg.cc/2yr6m3mz/admin.png',
       technologies: ['Flutter Web', 'Node.js + Express.js', 'Mongo DB', 'Cloudinary', 'Razorpay'],
       github: 'https://github.com/Dhanrajsingh03',
       live: '#',
@@ -114,22 +114,24 @@ const Projects: React.FC = () => {
       ]
     },
     {
-      title: 'IoT Weather Monitoring Station',
-      description: 'Advanced weather monitoring system with multiple sensors, real-time data logging, and predictive analytics dashboard.',
-      image: 'https://images.pexels.com/photos/1118873/pexels-photo-1118873.jpeg',
-      technologies: ['Arduino', 'Vue.js', 'InfluxDB', 'Grafana'],
+      title: 'Smart Agriculture Monitoring System using IoT and AI',
+      description: 'A smart agriculture system that uses IoT sensors and AI to monitor soil, weather, and crop conditions in real time, providing data-driven insights for efficient and sustainable farming.',
+      image: 'https://i.postimg.cc/zfwwkbxt/iot-ai.png',
+      technologies: ['ESP32', 'DHT22', 'Soil Moisture Sensor', 'pH Sensor', 'Nitrogen Sensor', 'Node.js', 'MongoDB', 'Python (AI Logic)', 'React.js', 'Tailwind CSS'],
       github: '#',
       live: '#',
       featured: true,
       fullDescription: 'A comprehensive weather monitoring station with multiple environmental sensors including temperature, humidity, pressure, wind speed, UV index, and air quality. Features real-time data visualization, historical trend analysis, weather predictions, and mobile alerts for extreme conditions.',
-      duration: '4 months',
+      duration: '1 months',
       team: 'Solo Project',
       role: 'Electronics & Software Developer',
+
+
       challenges: [
-        'Ensuring sensor accuracy in various weather conditions',
-        'Implementing low-power design for solar operation',
-        'Creating reliable wireless data transmission',
-        'Building weatherproof enclosures for outdoor deployment'
+        'Maintaining accurate sensor calibration and real-time data transmission',
+        'Integrating AI prediction models with IoT data streams',
+        'Designing a responsive, user-friendly dashboard for farmers',
+        'Ensuring reliable WiFi connectivity in rural environments'
       ],
       achievements: [
         'Achieved ±0.1°C temperature accuracy',
@@ -145,39 +147,59 @@ const Projects: React.FC = () => {
       ]
     },
     {
-      title: 'Smart Agriculture Monitoring',
-      description: 'IoT-based crop monitoring system with soil sensors, automated irrigation, and growth analytics for precision farming.',
-      image: 'https://images.pexels.com/photos/1595104/pexels-photo-1595104.jpeg',
-      technologies: ['ESP32', 'LoRaWAN', 'React', 'MongoDB'],
+      title: 'ICATEET-2026 Conference Website',
+      description: 'Led the front-end development of our college’s official conference website (ICATEET-2026), building a responsive multi-page platform with interactive and user-friendly UI components.',
+      image: 'https://i.postimg.cc/NFW8G1NX/Screenshot-2025-10-05-162605.png',
+      technologies: ['HTML', 'CSS', 'JAVA Script', 'Firebase'],
       github: '#',
-      live: '#',
+      live: 'https://ngp-conference.web.app/',
       featured: false,
     },
     {
-      title: 'Industrial IoT Monitoring',
-      description: 'Real-time industrial equipment monitoring with predictive maintenance, energy optimization, and safety alerts.',
-      image: 'https://images.pexels.com/photos/1108101/pexels-photo-1108101.jpeg',
-      technologies: ['Raspberry Pi', 'Python', 'InfluxDB', 'Modbus'],
+      title: 'Tech Titans Club Website',
+      description: 'This is official college club website. The website features a modern design with smooth animations and responsive layout, providing information about the club\'s activities, events, and projects.',
+      image: 'https://i.postimg.cc/nLrPztpY/Screenshot-2025-10-05-164634.png',
+      technologies: ['React.js', 'Tailwind CSS', 'Firebase', 'Framer Motion'],
       github: '#',
-      live: '#',
+      live: 'https://techtitans-13.web.app/',
       featured: false,
     },
     {
-      title: 'Smart Security System',
-      description: 'AI-powered security system with facial recognition, motion detection, and real-time alerts via mobile app.',
-      image: 'https://images.pexels.com/photos/430208/pexels-photo-430208.jpeg',
-      technologies: ['Raspberry Pi', 'OpenCV', 'React Native', 'TensorFlow'],
+      title: 'The Sensors - Electronics Projects Portfolio',
+      description: 'This website is showcases a variety of electronics projects. It features tutorials, project ideas, and resources, serving as a student project portfolio that demonstrates practical applications and innovative electronics work.',
+      image: 'https://i.postimg.cc/L4bhY4H2/Screenshot-2025-10-05-163513.png',
+      technologies: ['HTML', 'CSS', 'JAVA Script', 'Firebase'],
       github: '#',
-      live: '#',
+      live: 'https://the-sensors-13.web.app/',
       featured: false,
     },
     {
-      title: 'Environmental Monitoring Network',
-      description: 'City-wide air quality monitoring network with real-time pollution tracking and public health alerts.',
-      image: 'https://images.pexels.com/photos/459728/pexels-photo-459728.jpeg',
-      technologies: ['ESP32', 'LoRaWAN', 'Vue.js', 'PostgreSQL'],
+      title: 'Women Safety Device',
+      description: 'A GPS & GSM-based smart device for women’s safety. Sends real-time location alerts during emergencies.',
+      image: 'https://i.postimg.cc/hGhQ321B/WSD.jpg',
+      technologies: ['Arduino nano', 'SIM 800L', 'GPS Modul', 'ESP32 CAM', 'Display','Push Button'],
       github: '#',
-      live: '#',
+      live: 'https://drive.google.com/file/d/1Tp6Ez7CY4jAXAaC-Ae-GC-g5lm1OsMFM/view',
+      featured: false,
+    },
+
+    {
+      title: 'Smart Waste Segregation System',
+      description: 'A smart waste segregation system that automatically sorts waste and sends real-time alerts when the bin is full. ',
+      image: 'https://raw.githubusercontent.com/TheSensors/thesensorsimage/refs/heads/main/project.jpg',
+      technologies: ['Arduino uno', 'SIM 800L', 'GPS Modul', 'Ultrasonic Sensors', 'IR Sensor','Rain Sensor', 'Stepper Motor'],
+      github: '#',
+      live: 'https://drive.google.com/file/d/1x0zUL3EUGqwBdBRO3lgFnX70__9_3xMk/view',
+      featured: false,
+    },
+
+    {
+      title: 'Space Rover',
+      description: 'A GPS & GSM-based smart device for women’s safety. Sends real-time location alerts during emergencies.',
+      image: 'https://raw.githubusercontent.com/TheSensors/thesensorsproject/refs/heads/main/rover.jpg',
+      technologies: ['Arduino uno', 'Moter Driver', 'Gear Moter', 'ESP32 CAM', 'Ultrasonic Sensors',],
+      github: '#',
+      live: 'https://drive.google.com/file/d/142oa2xXN14mmfRhzoN8nkILqiS83mbQQ/view',
       featured: false,
     }
   ];
@@ -255,14 +277,14 @@ const Projects: React.FC = () => {
                       <span key={tech} className="px-3 py-1 text-sm bg-blue-600/20 text-blue-300 rounded-full border border-blue-600/30">{tech}</span>
                     ))}
                   </div>
-                   <div className="text-sm text-blue-400 font-semibold">Click to learn more →</div>
+                  <div className="text-sm text-blue-400 font-semibold">Click to learn more →</div>
                 </div>
               </div>
             ))}
           </div>
 
           <div>
-            <h3 className="text-3xl font-bold text-white text-center mb-12">Other Notable Projects</h3>
+            <h3 className="text-3xl font-bold text-white text-center mb-12">More Notable Projects</h3>
             <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
               {projects.filter(p => !p.featured).map((project, index) => (
                 <div
@@ -307,7 +329,7 @@ const Projects: React.FC = () => {
                         className="flex items-center px-3 py-2 text-sm bg-purple-600 text-white rounded hover:bg-purple-500 transition-colors duration-300 interactive"
                       >
                         <ExternalLink className="w-4 h-4 mr-1" />
-                        Demo
+                        See
                       </a>
                     </div>
                   </div>

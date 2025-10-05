@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Mail, Heart } from 'lucide-react';
+import { Github, Linkedin, Mail, Heart, Instagram } from 'lucide-react';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -10,20 +10,22 @@ const Footer: React.FC = () => {
         <div className="grid md:grid-cols-3 gap-8">
           {/* Brand Section */}
           <div className="space-y-4">
-            <h3 className="text-2xl font-bold text-white">John Doe</h3>
+            <h3 className="text-2xl font-bold text-white">Dhanraj Singh</h3>
             <p className="text-gray-400 leading-relaxed">
-              Full-Stack Developer passionate about creating exceptional digital experiences 
+              Full-Stack Developer passionate about creating exceptional digital experiences
               with clean code and innovative solutions.
             </p>
             <div className="flex space-x-4">
               {[
-                { icon: Github, href: '#', label: 'GitHub' },
-                { icon: Linkedin, href: '#', label: 'LinkedIn' },
-                { icon: Mail, href: '#contact', label: 'Email' }
+                { icon: Github, href: 'https://github.com/Dhanrajsingh03', label: 'GitHub' },
+                { icon: Linkedin, href: 'https://www.linkedin.com/in/dhanraj-kumar-490a6136a', label: 'LinkedIn' },
+                { icon: Instagram, href: 'https://www.instagram.com/iam_perfect.03/', label: 'Instagram' }
               ].map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="p-2 bg-slate-800 rounded-lg text-gray-400 hover:text-white hover:bg-blue-600 transition-all duration-300 transform hover:scale-110 interactive"
                   aria-label={social.label}
                 >
@@ -68,11 +70,11 @@ const Footer: React.FC = () => {
             <div className="space-y-3">
               <div className="text-gray-400">
                 <strong className="text-white">Email:</strong><br />
-                john.doe@example.com
+                <a href="mailto:dhanrajku7856@gmail.com" className="hover:text-blue-400">dhanrajku7856@gmail.com</a>
               </div>
               <div className="text-gray-400">
                 <strong className="text-white">Location:</strong><br />
-                San Francisco, CA
+                Patna, Bihar, India
               </div>
               <div className="text-gray-400">
                 <strong className="text-white">Available for:</strong><br />
@@ -86,10 +88,10 @@ const Footer: React.FC = () => {
         <div className="mt-12 pt-8 border-t border-slate-800">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-gray-400 text-sm">
-              © {currentYear} John Doe. All rights reserved.
+              © {currentYear} Dhanraj Singh. All rights reserved.
             </div>
             <div className="flex items-center text-gray-400 text-sm">
-              Built with <Heart className="w-4 h-4 text-red-500 mx-2" /> using React & Tailwind CSS
+              Developed by <Heart className="w-4 h-4 text-red-500 mx-2" /> Dhanraj Singh
             </div>
           </div>
         </div>

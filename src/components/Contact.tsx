@@ -1,11 +1,31 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle, Instagram } from 'lucide-react';
+import { getDatabase, ref, push } from 'firebase/database';
+import { initializeApp } from 'firebase/app';
+import { getAnalytics } from 'firebase/analytics';
 
+// ------------------- Firebase Config -------------------
+const firebaseConfig = {
+  apiKey: "AIzaSyDDHmoL0NFcfuAhPJktu4h5YtTdBVfC6Pk",
+  authDomain: "dhanrajportfolio04.firebaseapp.com",
+  databaseURL: "https://dhanrajportfolio04-default-rtdb.firebaseio.com",
+  projectId: "dhanrajportfolio04",
+  storageBucket: "dhanrajportfolio04.firebasestorage.app",
+  messagingSenderId: "124018532071",
+  appId: "1:124018532071:web:ae854ef8827221987ccc42",
+  measurementId: "G-GY2DJ00N3W"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const database = getDatabase(app);
+
+// ------------------- Contact Component -------------------
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: '',
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -14,63 +34,47 @@ const Contact: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
 
   const contactInfo = [
-    {
-      icon: Mail,
-      title: 'Email',
-      info: 'john.doe@example.com',
-      link: 'mailto:john.doe@example.com'
-    },
-    {
-      icon: Phone,
-      title: 'Phone',
-      info: '+1 (555) 123-4567',
-      link: 'tel:+15551234567'
-    },
-    {
-      icon: MapPin,
-      title: 'Location',
-      info: 'San Francisco, CA',
-      link: '#'
-    }
+    { icon: Mail, title: 'Email', info: 'dhanrajKu7856@gmail.com', link: 'mailto:dhanrajKu7856@gmail.com' },
+    { icon: Instagram, title: 'Instagram', info: '@iam_perfect.03', link: 'https://www.instagram.com/iam_perfect.03/' },
+    { icon: MapPin, title: 'Location', info: 'Patna, Bihar, India', link: '#' }
   ];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
+      ([entry]) => { if (entry.isIntersecting) setIsVisible(true); },
       { threshold: 0.2 }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
+    if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    const date = new Date();
+    const submissionTime = date.toLocaleString(); // Format: "MM/DD/YYYY, HH:MM:SS"
 
-    // Reset success message after 5 seconds
-    setTimeout(() => setIsSubmitted(false), 5000);
+    try {
+      await push(ref(database, 'contactMessages'), {
+        ...formData,
+        submittedAt: submissionTime
+      });
+
+      setIsSubmitted(true);
+      setFormData({ name: '', email: '', message: '' });
+      setTimeout(() => setIsSubmitted(false), 5000);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      alert('Something went wrong. Please try again.');
+    }
+
+    setIsSubmitting(false);
   };
 
   return (
@@ -80,7 +84,7 @@ const Contact: React.FC = () => {
       className="py-20 bg-slate-900 relative overflow-hidden"
     >
       <div className="absolute inset-0 bg-[url('https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg')] bg-cover bg-center opacity-5"></div>
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
@@ -108,7 +112,7 @@ const Contact: React.FC = () => {
               {contactInfo.map((contact, index) => (
                 <div
                   key={contact.title}
-                  className="group flex items-center p-6 bg-slate-800/50 backdrop-blur-sm rounded-xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300 interactive"
+                  className="group flex items-center p-6 bg-slate-800/50 backdrop-blur-sm rounded-xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
                   <div className="p-4 bg-blue-600/20 rounded-lg mr-6 group-hover:bg-blue-600/30 transition-colors duration-300">
@@ -119,6 +123,8 @@ const Contact: React.FC = () => {
                     <a
                       href={contact.link}
                       className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       {contact.info}
                     </a>
@@ -192,22 +198,6 @@ const Contact: React.FC = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="subject" className="block text-sm font-medium text-gray-300 mb-2">
-                      Subject
-                    </label>
-                    <input
-                      type="text"
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors duration-300"
-                      placeholder="What's this about?"
-                    />
-                  </div>
-
-                  <div>
                     <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
                       Message
                     </label>
@@ -217,7 +207,7 @@ const Contact: React.FC = () => {
                       value={formData.message}
                       onChange={handleInputChange}
                       required
-                      rows={5}
+                      rows={6}
                       className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors duration-300 resize-none"
                       placeholder="Tell me about your project or just say hello..."
                     ></textarea>
@@ -226,7 +216,7 @@ const Contact: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 px-6 rounded-lg font-semibold hover:from-blue-500 hover:to-purple-500 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none interactive flex items-center justify-center"
+                    className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 px-6 rounded-lg font-semibold hover:from-blue-500 hover:to-purple-500 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center"
                   >
                     {isSubmitting ? (
                       <div className="flex items-center">
